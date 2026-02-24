@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-md navbar-light bg-light border-bottom sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
       data-bs-target="#navbarNavAltMarkup">
@@ -9,11 +9,33 @@
 
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link"  href="/">Home</a>
-        <a class="nav-link" href="/listings">All Listings</a>
+      
+        <a class="nav-link" href="/listings">Explore</a>
         <a class="nav-link" href="/listings/new">Add new Listing</a>
         
       </div>
+
+      <div class="navbar-nav navbar-search-center mx-auto">
+        <form class="d-flex flex-wrap align-items-center gap-2 py-1" method="GET" action="/listings" role="search">
+          <input class="form-control form-control-sm search-input" type="text" name="title" placeholder="Title" value="<%= typeof titleQuery !== 'undefined' ? titleQuery : '' %>" aria-label="Search by title">
+          <input class="form-control form-control-sm search-input" type="text" name="country" placeholder="Country" value="<%= typeof countryQuery !== 'undefined' ? countryQuery : '' %>" aria-label="Search by country">
+          <input class="form-control form-control-sm search-input search-price" type="number" name="minPrice" placeholder="Min price" min="0" value="<%= typeof minPriceQuery !== 'undefined' ? minPriceQuery : '' %>" aria-label="Min price">
+          <input class="form-control form-control-sm search-input search-price" type="number" name="maxPrice" placeholder="Max price" min="0" value="<%= typeof maxPriceQuery !== 'undefined' ? maxPriceQuery : '' %>" aria-label="Max price">
+          <button class="btn btn-sm btn-outline-danger" type="submit">Search</button>
+        </form>
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        <% if(!currUser){ %>
+        <a class="nav-link"  href="/signup"><b>SignUp</b></a>
+        <a class="nav-link" href="/login"><b>Login</b></a>
+        <% } %>
+        <% if(currUser){ %>
+        <a class="nav-link" href="/logout"><b>Logout</b></a>
+        <% } %>
+       
+      </div>  
+
     </div>
   </div>
 </nav>

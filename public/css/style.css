@@ -58,7 +58,7 @@ body{
     width: 100%;
 }
 
-.card{
+.listing-card{
     border:none !important;
     margin-bottom: 2rem;
 
@@ -108,4 +108,27 @@ body{
     padding-left: 0;
     padding-right: 0;
 
+}
+
+/* Centered navbar search bar */
+.navbar-search-center {
+    max-width: 100%;
+}
+.navbar-search-center .search-input {
+    min-width: 80px;
+    max-width: 120px;
+}
+.navbar-search-center .search-price {
+    max-width: 90px;
+}
+@media (max-width: 991px) {
+    .navbar-search-center {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    .navbar-search-center form {
+        width: 100%;
+        justify-content: center;
+    }
 }
